@@ -15,6 +15,10 @@ This system does not diagnose, prescribe, authorize treatment, replace emergency
 - [`caregiver_communication_agent.py`](AGENTS/caregiver_communication_agent.py)
 - [`human_review_agent.py`](AGENTS/human_review_agent.py)
 
+## Architecture
+
+[`TOOLS/`](TOOLS/) | [`SKILLS/`](SKILLS/) | [`orchestration/`](orchestration/) | [`memory/`](memory/) | [`state/`](state/) | [`schemas/`](schemas/) | [`prompts/`](prompts/) | [`config/`](config/) | [`safety/`](safety/) | [`observability/`](observability/) | [`evals/`](evals/) | [`benchmarks/`](benchmarks/) | [`examples/`](examples/) | [`tests/`](tests/) | [`docs/`](docs/)
+
 ## Run
 
 ```bash
