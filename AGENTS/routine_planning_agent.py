@@ -1,2 +1,16 @@
+from __future__ import annotations
+
+from typing import Any
+
+
 class RoutinePlanningAgent:
-    def run(self, context): return {"agent":"routine_planning","task":"organize routines","context":context}
+    name = "routine_planning"
+
+    def run(self, context: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "agent": self.name,
+            "routines": list(context.get("routines", [])),
+            "preferences": dict(context.get("preferences", {})),
+            "requires_human_review": True,
+            "treatment_authority": False,
+        }
