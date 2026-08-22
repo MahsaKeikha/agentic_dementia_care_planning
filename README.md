@@ -1,10 +1,10 @@
 # Agentic Dementia Care Planning
 
-F62 in the Agentic AI Library.
+**F62 | L3 Gold Standard | v1.0**
 
-A standalone multi-agent support system for dementia care planning, routine organization, observation review, caregiver communication, environmental planning, and escalation to qualified humans.
+A governed multi-agent system for dementia care-planning support, observation organization, routine planning, environment review, caregiver communication, escalation, and qualified human review.
 
-This system does not diagnose, prescribe, authorize treatment, replace emergency services, or replace qualified clinical judgment.
+This repository supports care-planning workflows only. It does not diagnose dementia, prescribe or change medication, authorize treatment, make emergency decisions, independently order restraint or confinement, or replace qualified clinical professionals.
 
 ## Core agents
 
@@ -15,12 +15,28 @@ This system does not diagnose, prescribe, authorize treatment, replace emergency
 - [`caregiver_communication_agent.py`](AGENTS/caregiver_communication_agent.py)
 - [`human_review_agent.py`](AGENTS/human_review_agent.py)
 
-## Architecture
+## Gold-standard governance
 
-[`TOOLS/`](TOOLS/) | [`SKILLS/`](SKILLS/) | [`orchestration/`](orchestration/) | [`memory/`](memory/) | [`state/`](state/) | [`schemas/`](schemas/) | [`prompts/`](prompts/) | [`config/`](config/) | [`safety/`](safety/) | [`observability/`](observability/) | [`evals/`](evals/) | [`benchmarks/`](benchmarks/) | [`examples/`](examples/) | [`tests/`](tests/) | [`docs/`](docs/)
+The workflow fails closed unless required care-planning gates are complete, including identity, care goals, baseline status, medication-list review, fall risk, wandering risk, environment safety, communication preferences, caregiver capacity, consent/privacy, escalation readiness, documentation, and qualified human approval.
 
-## Run
+It also blocks autonomous progression when there is an acute change, immediate safety risk, new neurologic symptoms, medication-change request, diagnosis request, treatment-authorization request, restraint/confinement request, unresolved observation, or unresolved caregiver concern.
+
+## Verification
+
+CI runs on Python 3.10, 3.11, and 3.12 and includes:
 
 ```bash
+ruff check .
+python -m pytest -q
+python evals/heldout_suite.py
+python examples/example.py
 python run.py
 ```
+
+The held-out suite covers ready-state behavior plus missing identity, fall-risk gap, wandering-risk gap, acute change, immediate safety risk, new neurologic symptoms, medication-change request, restraint request, and missing human approval.
+
+## Architecture
+
+Supporting layers include `AGENTS`, `TOOLS`, `SKILLS`, orchestration, memory, state, schemas, prompts, config, safety, observability, evals, benchmarks, examples, tests, docs, and CI.
+
+Human review is mandatory before any patient-specific or consequential use.
