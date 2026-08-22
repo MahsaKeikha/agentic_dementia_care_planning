@@ -1,6 +1,32 @@
 from pathlib import Path
-def test_structure():
-    for d in ["AGENTS","TOOLS","SKILLS","orchestration","memory","state","schemas","prompts","config","safety","observability","evals","benchmarks","examples","docs"]: assert Path(d).exists()
-    assert len(list(Path("AGENTS").glob("*.py")))>=6
-    assert len(list(Path("TOOLS").glob("*.py")))>=5
-    assert len(list(Path("SKILLS").glob("*.py")))>=5
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_reference_structure():
+    required = [
+        "AGENTS",
+        "TOOLS",
+        "SKILLS",
+        "orchestration",
+        "memory",
+        "state",
+        "schemas",
+        "prompts",
+        "config",
+        "safety",
+        "observability",
+        "evals",
+        "benchmarks",
+        "examples",
+        "docs",
+    ]
+    for name in required:
+        assert (ROOT / name).exists(), name
+
+
+def test_specialist_counts():
+    assert len(list((ROOT / "AGENTS").glob("*_agent.py"))) >= 6
+    assert len(list((ROOT / "TOOLS").glob("*.py"))) >= 5
+    assert len(list((ROOT / "SKILLS").glob("*.py"))) >= 5
