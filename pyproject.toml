@@ -1,6 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="agentic-dementia-care-planning"
-version="0.1.0"
-requires-python=">=3.10"
+name = "agentic-dementia-care-planning"
+version = "1.0.0"
+description = "Governed multi-agent dementia care planning support workflow"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["AGENTS*", "SKILLS*", "TOOLS*", "orchestration*", "memory*", "state*", "safety*", "observability*", "evals*"]
+namespaces = true
+
 [tool.pytest.ini_options]
-pythonpath=["."]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["F"]
